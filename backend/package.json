@@ -1,0 +1,27 @@
+{
+  "name": "gu-tech-portal-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.19.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev:auth": "firebase emulators:start --only auth --project demo-gu-tech-portal",
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.setup scripts/migrate.js",
+    "db:seed:demo": "node --env-file-if-exists=.env --env-file-if-exists=.env.setup scripts/seedDemo.js",
+    "db:sync:courses": "node --env-file-if-exists=.env --env-file-if-exists=.env.setup scripts/syncCourseCatalog.js",
+    "test": "node --env-file-if-exists=.env.test --test",
+    "test:integration": "node --env-file-if-exists=.env.test --test tests/integration/schema.test.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "firebase-admin": "14.6.0",
+    "mysql2": "3.26.6"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.39.0"
+  }
+}
